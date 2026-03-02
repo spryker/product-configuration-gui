@@ -16,9 +16,6 @@ use Spryker\Zed\ProductConfigurationGui\Communication\Expander\ProductConfigurat
  */
 class ProductConfigurationGuiCommunicationFactory extends AbstractCommunicationFactory
 {
-    /**
-     * @return \Spryker\Zed\ProductConfigurationGui\Communication\Expander\ProductConfigurationTableDataExpanderInterface
-     */
     public function createProductConfigurationTableDataExpander(): ProductConfigurationTableDataExpanderInterface
     {
         return new ProductConfigurationTableDataExpander($this->getRepository());

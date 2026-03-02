@@ -16,9 +16,6 @@ use Spryker\Zed\ProductConfigurationGui\ProductConfigurationGuiDependencyProvide
  */
 class ProductConfigurationGuiPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\Product\Persistence\SpyProductAbstractQuery
-     */
     public function getProductAbstractPropelQuery(): SpyProductAbstractQuery
     {
         return $this->getProvidedDependency(ProductConfigurationGuiDependencyProvider::PROPEL_QUERY_PRODUCT_ABSTRACT);

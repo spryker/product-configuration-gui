@@ -9,11 +9,6 @@ namespace Spryker\Zed\ProductConfigurationGui\Communication\Expander;
 
 interface ProductConfigurationTableDataExpanderInterface
 {
-    /**
-     * @param array $item
-     *
-     * @return array
-     */
     public function expandProductItemWithProductConfigurationType(array $item): array;
 
     /**

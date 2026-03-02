@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\ProductConfigurationAggregationTransfer;
 
 interface ProductConfigurationGuiRepositoryInterface
 {
-    /**
-     * @param string $abstractProductSku
-     *
-     * @return \Generated\Shared\Transfer\ProductConfigurationAggregationTransfer|null
-     */
     public function findProductConfigurationAggregation(
         string $abstractProductSku
     ): ?ProductConfigurationAggregationTransfer;

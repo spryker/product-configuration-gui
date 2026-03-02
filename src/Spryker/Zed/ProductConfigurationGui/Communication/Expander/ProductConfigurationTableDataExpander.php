@@ -35,19 +35,11 @@ class ProductConfigurationTableDataExpander implements ProductConfigurationTable
      */
     protected $productConfigurationGuiRepository;
 
-    /**
-     * @param \Spryker\Zed\ProductConfigurationGui\Persistence\ProductConfigurationGuiRepositoryInterface $productConfigurationGuiRepository
-     */
     public function __construct(ProductConfigurationGuiRepositoryInterface $productConfigurationGuiRepository)
     {
         $this->productConfigurationGuiRepository = $productConfigurationGuiRepository;
     }
 
-    /**
-     * @param array $item
-     *
-     * @return array
-     */
     public function expandProductItemWithProductConfigurationType(array $item): array
     {
         if (empty($item[static::COL_SKU])) {
