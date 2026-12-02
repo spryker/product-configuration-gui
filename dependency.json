@@ -1,0 +1,6 @@
+{
+    "include": {
+        "spryker/gui": "Provides the dropzone form type template of the Configurator Setup tab.",
+        "spryker/transfer": "Provides transfer objects definition with strict types."
+    }
+}

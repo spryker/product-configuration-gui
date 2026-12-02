@@ -1,0 +1,199 @@
+/**
+ * Copyright (c) 2016-present Spryker Systems GmbH. All rights reserved.
+ * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
+ */
+
+// Colors come from the Back Office theme variables only (`--ins-*`, set by the Gui module per `data-bs-theme`),
+// so the component follows the light and dark theme and the configured main color (`--bo-main-color`).
+.configurator-setup {
+    --configurator-setup-accent: var(--ins-primary);
+    --configurator-setup-accent-text: color-mix(in sRGB, var(--ins-primary) 65%, var(--ins-body-color));
+    --configurator-setup-accent-soft: color-mix(in sRGB, var(--ins-primary) 12%, transparent);
+    --configurator-setup-accent-softer: color-mix(in sRGB, var(--ins-primary) 5%, transparent);
+    --configurator-setup-muted: var(--ins-secondary-color);
+    --configurator-setup-border: var(--ins-border-color);
+    --configurator-setup-surface: var(--ins-secondary-bg);
+    --configurator-setup-dropzone-border: color-mix(in sRGB, var(--ins-secondary-color) 45%, transparent);
+    --configurator-setup-dropzone-bg: var(--ins-tertiary-bg);
+    --configurator-setup-radius: 8px;
+    --configurator-setup-step-number-size: 28px;
+    --configurator-setup-step-title-gap: 8px;
+
+    &__header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    &__title {
+        margin: 0 0 4px;
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    &__intro {
+        margin: 0;
+        color: var(--configurator-setup-muted);
+    }
+
+    &__body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        margin-bottom: 16px;
+
+        @media (width >= 992px) {
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        }
+    }
+
+    &__steps {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 0;
+        padding: 16px;
+        list-style: none;
+        border: 1px solid var(--configurator-setup-border);
+        border-radius: var(--configurator-setup-radius);
+        background: var(--configurator-setup-surface);
+    }
+
+    &__step {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__step-title {
+        display: flex;
+        align-items: center;
+        gap: var(--configurator-setup-step-title-gap);
+        margin: 0;
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    &__step-number {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: var(--configurator-setup-step-number-size);
+        height: var(--configurator-setup-step-number-size);
+        border-radius: 50%;
+        font-size: 0.8125rem;
+        color: var(--configurator-setup-accent-text);
+        background: var(--configurator-setup-accent-soft);
+    }
+
+    &__step-text,
+    &__downloads {
+        padding-left: calc(var(--configurator-setup-step-number-size) + var(--configurator-setup-step-title-gap));
+    }
+
+    &__step-text {
+        margin: 0;
+        color: var(--configurator-setup-muted);
+    }
+
+    &__downloads {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 4px;
+    }
+
+    &__summary {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 16px;
+    }
+
+    &__summary-body {
+        padding: 16px;
+        border: 1px solid var(--configurator-setup-border);
+        border-radius: var(--configurator-setup-radius);
+        background: var(--configurator-setup-surface);
+        flex-grow: 1;
+    }
+
+    &__summary-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__summary-title {
+        font-size: 12px;
+        text-transform: uppercase;
+        font-weight: var(--ins-font-weight-semibold);
+        color: var(--ins-card-color);
+        margin: 0;
+    }
+
+    &__summary-empty {
+        margin: 0;
+        color: var(--configurator-setup-muted);
+    }
+
+    &__summary-template {
+        margin-top: 16px;
+    }
+
+    &__summary-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 12px 24px;
+        margin: 0;
+
+        dt {
+            margin-bottom: 2px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--configurator-setup-muted);
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    &__upload {
+        display: flex;
+        flex-direction: column;
+
+        .input-dropzone {
+            flex: 1;
+        }
+
+        .input-dropzone__area {
+            flex: 1;
+            height: auto;
+            min-height: 140px;
+            border: 1px dashed var(--configurator-setup-dropzone-border);
+            background: var(--configurator-setup-dropzone-bg);
+
+            &:hover,
+            &:focus-within {
+                border-color: var(--configurator-setup-accent);
+                background: var(--configurator-setup-accent-softer);
+            }
+        }
+    }
+
+    &__upload--error .input-dropzone__area {
+        &,
+        &:hover,
+        &:focus-within {
+            border-color: var(--ins-danger);
+        }
+    }
+}

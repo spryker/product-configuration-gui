@@ -1,0 +1,193 @@
+{% set productConfigurationSetup = form.vars.data.productConfigurationSetup ?? null %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ assetsPath('css/spryker-zed-product-configuration-gui-main.css') }}">
+{% endblock %}
+
+{% set componentClassName = "configurator-setup" %}
+<div class="{{ componentClassName }}" data-qa="configurator-setup-tab">
+    {% if form.product_configuration_file is not defined %}
+        <div class="alert alert-info" role="status" data-qa="configurator-setup-not-available">
+            {{ 'product_configuration_gui.configurator_setup.not_available' | trans }}
+        </div>
+    {% else %}
+        {% set configurationFileForm = form.product_configuration_file %}
+        {% set configuratorSetup = configurationFileForm.vars.configurator_setup %}
+        {% set savedProductConfiguration = productConfigurationSetup.productConfiguration ?? null %}
+        {% set uploadedProductConfiguration = configurationFileForm.vars.uploaded_product_configuration %}
+        {% set shownProductConfiguration = configurationFileForm.vars.shown_product_configuration %}
+        {% set summaryTemplate = configurationFileForm.vars.summary_template %}
+        {% set templateDownloads = configuratorSetup.template_downloads %}
+        {% set stepTranslationKeys = configuratorSetup.step_translation_keys %}
+        {% set fileFormatParameters = configuratorSetup.file_format_translation_parameters ?? {} %}
+        {% set hasFileErrors = configurationFileForm.vars.errors | length > 0 %}
+        {% set fileHelpId = configurationFileForm.vars.id ~ '_help' %}
+        {% set fileErrorsId = configurationFileForm.vars.id ~ '_errors' %}
+        {% set fileNoteId = configurationFileForm.vars.id ~ '_note' %}
+
+        <div class="{{ componentClassName }}__header" data-qa="configurator-setup-header">
+            <div>
+                <h3 class="{{ componentClassName }}__title">{{ 'product_configuration_gui.configurator_setup.title' | trans }}</h3>
+                <p class="{{ componentClassName }}__intro">{{ configuratorSetup.intro_translation_key | trans(fileFormatParameters) }}</p>
+            </div>
+            {% if savedProductConfiguration is not null %}
+                <span class="badge text-bg-success {{ componentClassName }}__status {{ componentClassName }}__status--set-up" data-qa="configurator-setup-status" data-status="set-up">
+                    {{ 'product_configuration_gui.configurator_setup.status.set_up' | trans }}
+                </span>
+            {% else %}
+                <span class="badge text-bg-light {{ componentClassName }}__status" data-qa="configurator-setup-status" data-status="not-set-up">
+                    {{ 'product_configuration_gui.configurator_setup.status.not_set_up' | trans }}
+                </span>
+            {% endif %}
+        </div>
+
+        <div class="{{ componentClassName }}__body">
+            <ol class="{{ componentClassName }}__steps" data-qa="configurator-setup-instructions">
+                <li class="{{ componentClassName }}__step" data-qa="configurator-setup-step-download">
+                    <h4 class="{{ componentClassName }}__step-title">
+                        <span class="{{ componentClassName }}__step-number">1</span>
+                        {{ 'product_configuration_gui.configurator_setup.step.download.title' | trans }}
+                    </h4>
+                    <p class="{{ componentClassName }}__step-text">{{ (stepTranslationKeys[0] ?? 'product_configuration_gui.configurator_setup.step.download') | trans(fileFormatParameters) }}</p>
+                    <div class="{{ componentClassName }}__downloads" data-qa="configurator-setup-downloads">
+                        {% for templateDownload in templateDownloads %}
+                            <a href="{{ templateDownload.url }}"
+                               class="btn btn-sm btn-outline"
+                               data-qa="configurator-setup-download-template"
+                               data-configurator-key="{{ templateDownload.configurator_key }}">
+                               <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                                {% if templateDownloads | length > 1 %}
+                                    {{ 'product_configuration_gui.configurator_setup.download_template_for_configurator' | trans({'%configurator_key%': templateDownload.configurator_key}) }}
+                                {% else %}
+                                    {{ 'product_configuration_gui.configurator_setup.download_template' | trans }}
+                                {% endif %}
+                            </a>
+                        {% endfor %}
+                        {% set downloadButtonContent %}
+                            <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                            {{ configuratorSetup.download_button_translation_key | trans(configuratorSetup.download_button_translation_parameters) }}
+                        {% endset %}
+                        {% if configuratorSetup.download_url is not null %}
+                            <a href="{{ configuratorSetup.download_url }}" class="btn btn-sm btn-outline" data-qa="configurator-setup-download">{{ downloadButtonContent }}</a>
+                        {% else %}
+                            <button type="button" class="btn btn-sm btn-outline" disabled data-qa="configurator-setup-download-unavailable">{{ downloadButtonContent }}</button>
+                        {% endif %}
+                    </div>
+                </li>
+
+                <li class="{{ componentClassName }}__step" data-qa="configurator-setup-step-edit">
+                    <h4 class="{{ componentClassName }}__step-title">
+                        <span class="{{ componentClassName }}__step-number">2</span>
+                        {{ 'product_configuration_gui.configurator_setup.step.edit.title' | trans }}
+                    </h4>
+                    <p class="{{ componentClassName }}__step-text">{{ (stepTranslationKeys[1] ?? 'product_configuration_gui.configurator_setup.step.edit') | trans(fileFormatParameters) }}</p>
+                </li>
+
+                <li class="{{ componentClassName }}__step" data-qa="configurator-setup-step-upload">
+                    <h4 class="{{ componentClassName }}__step-title">
+                        <span class="{{ componentClassName }}__step-number">3</span>
+                        {{ 'product_configuration_gui.configurator_setup.step.upload.title' | trans }}
+                    </h4>
+                    <p class="{{ componentClassName }}__step-text">{{ (stepTranslationKeys[2] ?? 'product_configuration_gui.configurator_setup.step.upload') | trans(fileFormatParameters) }}</p>
+                    <p id="{{ fileNoteId }}" class="{{ componentClassName }}__step-text" data-qa="configurator-setup-note">{{ configuratorSetup.note_translation_key | trans(fileFormatParameters) }}</p>
+                </li>
+            </ol>
+
+            <div class="{{ componentClassName }}__upload{{ hasFileErrors ? ' ' ~ componentClassName ~ '__upload--error' }}" data-qa="configurator-setup-upload">
+                {% embed '@Gui/Form/Type/dropzone.twig' with {input: configurationFileForm} %}
+                    {% block label %}
+                        {{ form_label(input, null, {label_attr: {class: 'visually-hidden'}}) }}
+                    {% endblock %}
+
+                    {% block description %}
+                        <div class="input-dropzone__description">
+                            <strong>
+                                {{ 'product_configuration_gui.configurator_setup.file.choose' | trans }}
+                                {{ 'product_configuration_gui.configurator_setup.file.drop' | trans }}
+                            </strong>
+                            <span id="{{ fileHelpId }}">
+                                {% if (configuratorSetup.supported_file_formats ?? []) is not empty %}
+                                    <span data-qa="configurator-setup-supported-formats">{{ 'product_configuration_gui.configurator_setup.file.supported_formats' | trans(fileFormatParameters) }}</span>
+                                    ·
+                                {% endif %}
+                                {{ 'product_configuration_gui.configurator_setup.file.max_size' | trans({'%max_size%': configuratorSetup.max_file_size}) }}
+                            </span>
+                        </div>
+                    {% endblock %}
+
+                    {% block input %}
+                        {{ form_widget(input, {
+                            attr: {
+                                class: 'input-dropzone__input js-input-dropzone__input' ~ (hasFileErrors ? ' is-invalid' : ''),
+                                'data-qa': 'configurator-setup-file',
+                                'aria-describedby': (hasFileErrors ? fileErrorsId ~ ' ' : '') ~ fileHelpId ~ ' ' ~ fileNoteId,
+                            },
+                        }) }}
+                    {% endblock %}
+
+                    {% block button %}
+                        <button type="button" class="btn btn-sm btn-outline">
+                        <span class="material-symbols-outlined" aria-hidden="true">upload</span>
+                            {{ 'product_configuration_gui.configurator_setup.file.upload' | trans }}
+                        </button>
+                    {% endblock %}
+
+                    {% block errors %}{% endblock %}
+                {% endembed %}
+            </div>
+        </div>
+
+        {% if hasFileErrors %}
+            <div id="{{ fileErrorsId }}" class="alert alert-danger" role="alert" data-qa="configurator-setup-errors">
+                <ul class="mb-0">
+                    {% for error in configurationFileForm.vars.errors %}
+                        <li>{{ error.message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <section class="{{ componentClassName }}__summary" aria-labelledby="{{ configurationFileForm.vars.id }}_summary_title" data-qa="configurator-setup-summary">
+            <header class="{{ componentClassName }}__summary-header">
+                <h4 id="{{ configurationFileForm.vars.id }}_summary_title" class="{{ componentClassName }}__summary-title">
+                    {{ 'product_configuration_gui.configurator_setup.summary.title' | trans }}
+                </h4>
+                {% if uploadedProductConfiguration is not null %}
+                    <span class="badge text-bg-warning" data-qa="configurator-setup-not-saved">
+                        {{ 'product_configuration_gui.configurator_setup.summary.not_saved' | trans }}
+                    </span>
+                {% endif %}
+            </header>
+
+            <div class="{{ componentClassName }}__summary-body">
+                {% if shownProductConfiguration is null %}
+                    <p class="{{ componentClassName }}__summary-empty" data-qa="configurator-setup-summary-empty">
+                        {{ 'product_configuration_gui.configurator_setup.summary.empty' | trans }}
+                    </p>
+                {% else %}
+                    <dl class="{{ componentClassName }}__summary-list">
+                        <div class="{{ componentClassName }}__summary-item">
+                            <dt>{{ 'product_configuration_gui.configurator_setup.summary.configurator_key' | trans }}</dt>
+                            <dd data-qa="configurator-setup-configurator-key">{{ shownProductConfiguration.configuratorKey ?? '—' }}</dd>
+                        </div>
+
+                        {% if uploadedProductConfiguration is null %}
+                            <div class="{{ componentClassName }}__summary-item">
+                                <dt>{{ 'product_configuration_gui.configurator_setup.summary.last_change' | trans }}</dt>
+                                <dd data-qa="configurator-setup-last-change">
+                                    {{ savedProductConfiguration.updatedAt ?? null ? savedProductConfiguration.updatedAt | formatDateTime : '—' }}
+                                </dd>
+                            </div>
+                        {% endif %}
+                    </dl>
+
+                    {% if summaryTemplate is not null %}
+                        <div class="{{ componentClassName }}__summary-template" data-qa="configurator-setup-summary-template">
+                            {% include summaryTemplate.templatePath with {data: summaryTemplate.data, productConfiguration: shownProductConfiguration} only %}
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </section>
+    {% endif %}
+</div>

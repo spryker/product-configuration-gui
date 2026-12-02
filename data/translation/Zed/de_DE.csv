@@ -1,1 +1,35 @@
 "Configurable Product","Konfigurierbares Produkt"
+"Configurator Setup",Konfigurator-Einrichtung
+product_configuration_gui.configurator_setup.not_available,"Die Konfigurator-Einrichtung ist für dieses Produkt nicht verfügbar."
+product_configuration_gui.configurator_setup.intro,"Richten Sie den Konfigurator dieses Produkts mit einer Konfigurationsdatei ein."
+product_configuration_gui.configurator_setup.step.download,"Beginnen Sie mit der Vorlage oder laden Sie die aktuelle Konfiguration herunter, um sie zu ändern."
+product_configuration_gui.configurator_setup.step.edit,"Ändern Sie die Konfiguration in der Datei."
+product_configuration_gui.configurator_setup.step.upload,"Wählen Sie die Datei aus und klicken Sie auf Speichern. Wir prüfen sie und zeigen Ihnen genau, was zu korrigieren ist."
+product_configuration_gui.configurator_setup.note,"Die Datei wird nur gespeichert, wenn sie keine Fehler enthält."
+product_configuration_gui.configurator_setup.download_button,"Aktuelle Konfiguration"
+product_configuration_gui.configurator_setup.download_button_with_format,"Aktuelle Konfiguration"
+product_configuration_gui.configurator_setup.summary.title,"Aktuelle Konfiguration"
+product_configuration_gui.configurator_setup.summary.not_saved,"Nicht gespeichert"
+product_configuration_gui.configurator_setup.summary.configurator_key,Konfigurator-Schlüssel
+product_configuration_gui.configurator_setup.summary.last_change,"Letzte Änderung"
+product_configuration_gui.configurator_setup.file.label,Konfigurationsdatei
+product_configuration_gui.configurator_setup.file.max_size,"Maximale Dateigröße: %max_size%"
+product_configuration_gui.configurator_setup.file.supported_formats,"Unterstützte Formate: %formats%"
+product_configuration_gui.configurator_setup.upload.saved,"Letzter Upload geprüft und gespeichert · %file_name% · %summary%"
+product_configuration_gui.configurator_setup.upload.saved_without_summary,"Letzter Upload geprüft und gespeichert · %file_name%"
+product_configuration_gui.configurator_setup.download.product_not_found,"Das Produkt wurde nicht gefunden."
+product_configuration_gui.configurator_setup.download.not_available,"Es ist keine Konfigurationsdatei zum Herunterladen verfügbar."
+product_configuration_gui.configurator_setup.summary.empty,"Für dieses Produkt ist noch keine Konfiguration gespeichert."
+product_configuration_gui.configurator_setup.download_template,Vorlage
+product_configuration_gui.configurator_setup.download_template_for_configurator,"Vorlage: %configurator_key%"
+product_configuration_gui.configurator_setup.file.configurator_not_found,"Die Datei entspricht nicht dem Format eines Konfigurators."
+product_configuration_gui.configurator_setup.file.extension_not_matching,"Eine Datei des Konfigurators %configurator_key% muss die Endung .%extension% haben."
+product_configuration_gui.configurator_setup.title,Konfigurator-Einrichtung
+product_configuration_gui.configurator_setup.status.not_set_up,"Nicht eingerichtet"
+product_configuration_gui.configurator_setup.status.set_up,Eingerichtet
+product_configuration_gui.configurator_setup.step.download.title,"Datei holen"
+product_configuration_gui.configurator_setup.step.edit.title,Bearbeiten
+product_configuration_gui.configurator_setup.step.upload.title,"Hochladen und speichern"
+product_configuration_gui.configurator_setup.file.choose,"Datei auswählen"
+product_configuration_gui.configurator_setup.file.drop,"oder hierher ziehen"
+product_configuration_gui.configurator_setup.file.upload,"Datei hochladen"

@@ -6,4 +6,116 @@
         <property name="productConcreteCount" type="int"/>
     </transfer>
 
+    <transfer name="ProductConfigurationSetup" strict="true">
+        <property name="idProductConcrete" type="int"/>
+        <property name="sku" type="string"/>
+        <property name="productConfiguration" type="ProductConfiguration"/>
+        <property name="templateConfiguratorKeys" type="string[]" singular="templateConfiguratorKey"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationFile" strict="true">
+        <property name="fileName" type="string"/>
+        <property name="content" type="string"/>
+        <property name="contentType" type="string"/>
+        <property name="filePath" type="string"/>
+    </transfer>
+
+    <transfer name="ProductConcrete">
+        <property name="idProductConcrete" type="int"/>
+        <property name="sku" type="string"/>
+        <property name="fkProductAbstract" type="int"/>
+        <property name="productConfigurationFile" type="ProductConfigurationFile"/>
+    </transfer>
+
+    <transfer name="ProductConfiguration">
+        <property name="idProductConfiguration" type="int"/>
+        <property name="fkProduct" type="int"/>
+        <property name="sku" type="string"/>
+        <property name="configuratorKey" type="string"/>
+        <property name="defaultConfiguration" type="string"/>
+        <property name="isComplete" type="bool"/>
+        <property name="updatedAt" type="string"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationSummaryTemplate" strict="true">
+        <property name="templatePath" type="string"/>
+        <property name="data" type="array" singular="data"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationCollection">
+        <property name="productConfigurations" type="ProductConfiguration[]" singular="productConfiguration"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationCriteria">
+        <property name="productConfigurationConditions" type="ProductConfigurationConditions"/>
+        <property name="sortCollection" type="Sort[]" singular="sort"/>
+        <property name="pagination" type="Pagination"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationConditions">
+        <property name="skus" type="string[]" singular="sku"/>
+    </transfer>
+
+    <transfer name="Sort">
+        <property name="field" type="string"/>
+        <property name="isAscending" type="bool"/>
+    </transfer>
+
+    <transfer name="Pagination">
+        <property name="limit" type="int"/>
+        <property name="offset" type="int"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationCollectionRequest" strict="true">
+        <property name="productConfigurations" type="ProductConfiguration[]" singular="productConfiguration"/>
+        <property name="isTransactional" type="bool"/>
+        <property name="isValidatorRequired" type="bool"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationCollectionResponse" strict="true">
+        <property name="productConfigurations" type="ProductConfiguration[]" singular="productConfiguration"/>
+        <property name="errors" type="Error[]" singular="error"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationTemplateCriteria" strict="true">
+        <property name="productConfigurationTemplateConditions" type="ProductConfigurationTemplateConditions"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationTemplateConditions" strict="true">
+        <property name="configuratorKeys" type="string[]" singular="configuratorKey"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationTemplateCollection" strict="true">
+        <property name="productConfigurationTemplateFiles" type="ProductConfigurationTemplateFile[]" singular="productConfigurationTemplateFile"/>
+    </transfer>
+
+    <transfer name="ProductConfigurationTemplateFile" strict="true">
+        <property name="configuratorKey" type="string"/>
+        <property name="filePath" type="string"/>
+    </transfer>
+
+    <transfer name="Error">
+        <property name="message" type="string"/>
+        <property name="parameters" type="array" singular="parameter"/>
+    </transfer>
+
+    <transfer name="ErrorCollection" strict="true">
+        <property name="errors" type="Error[]" singular="error"/>
+    </transfer>
+
+    <transfer name="Message">
+        <property name="value" type="string"/>
+        <property name="parameters" type="array" singular="parameters"/>
+    </transfer>
+
+    <transfer name="TabsView">
+        <property name="tabs" type="TabItem[]" singular="tab"/>
+    </transfer>
+
+    <transfer name="TabItem">
+        <property name="name" type="string"/>
+        <property name="title" type="string"/>
+        <property name="template" type="string"/>
+    </transfer>
+
 </transfers>
